@@ -1,8 +1,8 @@
 import {lazy} from "react";
-import {createBrowserRouter} from "react-router";
+import {createBrowserRouter, createHashRouter} from "react-router";
 import HomeView from "@/views/home/home";
 
-const router = createBrowserRouter([
+const router = createHashRouter([
     {
         path: "/",
         Component: HomeView,

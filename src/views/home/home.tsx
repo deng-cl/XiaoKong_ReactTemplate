@@ -2,8 +2,15 @@ import type {FC} from "react";
 import {appShallowEqual, useAppDispatch, useAppSelector} from "@/store";
 import {asyncUpdateNameAction, updateNameAction} from "@/store/modules/app";
 import {NavLink} from "react-router";
+import Button from "@mui/material/Button";
+import {Box, Card, createTheme, Grid, styled, Typography, useTheme} from "@mui/material";
+import {usingMuiCSSVar, usingMuiCSSVar_Palette} from "@/themes/config-hooks/utils";
 
 interface IProps {}
+
+const TestStyle = styled("div")(({theme}) => ({
+    color: theme.palette.secondary.main,
+}));
 
 const HomeView: FC<IProps> = () => {
     // -- 获取 App Store 中的 name 状态
@@ -15,6 +22,14 @@ const HomeView: FC<IProps> = () => {
     );
 
     const dispatch = useAppDispatch();
+
+    const theme = useTheme();
+
+    theme.breakpoints.up("mobile");
+
+    useEffect(() => {
+        console.log("Theme:", theme, theme.customShadows?.z12primary, theme.vars?.spacing);
+    }, []);
 
     return (
         <div>
@@ -28,6 +43,19 @@ const HomeView: FC<IProps> = () => {
             <NavLink to="/about">
                 <button>To About Page</button>
             </NavLink>
+            {/* Button */}
+            <Button variant="contained">Hello world</Button>
+            <Box sx={{color: "primary.main"}}>
+                <Typography variant="customVariant">Test</Typography>
+            </Box>
+            <div style={{color: usingMuiCSSVar_Palette("primary-main")}}>TEST CSS 变量</div>
+            <div style={{color: "primary.main", boxShadow: theme.customShadows?.z12}}>TEST</div>
+            <TestStyle>Test Styled</TestStyle>
+            <hr />
+            <Card variant="outlined">Card</Card>
+            <Button variant="newVariant" color="primary">
+                New Variant
+            </Button>
         </div>
     );
 };
